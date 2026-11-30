@@ -20,4 +20,4 @@ addopts = "-q"
 
 [tool.coverage.run]
 source = ["app"]
-omit = ["app/__init__.py"]
+omit = ["app/__init__.py", "app/supabase_store.py"]

@@ -733,8 +733,18 @@ class InMemoryAlumniStore:
 
 
 _store_singleton = InMemoryAlumniStore()
+_supabase_store_singleton: Any = None
 
 
-def get_store() -> InMemoryAlumniStore:
-    _ = get_settings()
+def get_store() -> Any:
+    global _supabase_store_singleton
+    settings = get_settings()
+    if settings.use_supabase:
+        if _supabase_store_singleton is None:
+            from app.supabase_store import SupabaseAlumniStore
+
+            _supabase_store_singleton = SupabaseAlumniStore(
+                settings.supabase_url, settings.supabase_service_role_key
+            )
+        return _supabase_store_singleton
     return _store_singleton
