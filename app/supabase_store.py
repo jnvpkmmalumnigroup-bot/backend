@@ -79,7 +79,10 @@ class SupabaseAlumniStore:
                 params=params,
                 json=json_body,
             )
-            resp.raise_for_status()
+            if resp.status_code >= 400:
+                raise RuntimeError(
+                    f"Supabase PostgREST error {resp.status_code} on {method} /{table}: {resp.text}"
+                )
             if not resp.content:
                 return []
             data = resp.json()
