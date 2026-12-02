@@ -30,7 +30,7 @@ class ProfileUpsertRequest(BaseModel):
     email: str | None = None
     phone: str | None = Field(default=None, max_length=30)
     address: str | None = Field(default=None, max_length=300)
-    batch_year: int = Field(..., ge=1991, le=2026)
+    batch_year: int = Field(..., ge=1987, le=2026)
     house: HouseName | None = None
     admission_no: str | None = Field(default=None, max_length=50)
     city: str | None = Field(default=None, max_length=100)
@@ -106,7 +106,7 @@ class EventCreateRequest(BaseModel):
     date_label: str | None = None
     time_label: str | None = None
     venue: str = Field(..., min_length=2, max_length=160)
-    organising_batch: int | None = Field(default=None, ge=1991, le=2026)
+    organising_batch: int | None = Field(default=None, ge=1987, le=2026)
     rsvp_deadline: datetime | None = None
     description: str | None = None
     image_url: str | None = None
@@ -169,7 +169,7 @@ class GalleryCreateRequest(BaseModel):
     description: str | None = Field(default=None, max_length=400)
     album_url: str = Field(..., min_length=8, max_length=500)
     cover_image_url: str | None = None
-    batch_year: int | None = Field(default=None, ge=1991, le=2026)
+    batch_year: int | None = Field(default=None, ge=1987, le=2026)
 
 
 class GalleryResponse(BaseModel):
